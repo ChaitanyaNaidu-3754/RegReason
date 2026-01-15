@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Reasoning System</title>
+    <meta name="description" content="AI-powered regulatory analysis and risk assessment tool.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Sky blue
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(14, 165, 233, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563; 
+        }
+        
+        body {
+            background: radial-gradient(circle at top right, #0f172a 0%, #000000 100%);
+            min-height: 100vh;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-gray-200 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Background Accents -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-brand-500/20 rounded-full blur-[100px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white">Reg<span class="gradient-text">Reason</span></h1>
+                    <p class="text-xs text-gray-400 font-medium tracking-wide uppercase">AI Regulatory Intelligence</p>
+                </div>
+            </div>
+            <div class="hidden sm:block">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-900/40 text-brand-100 border border-brand-500/20">
+                    GPT-4o-mini Optimized
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Input Section (Left) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="glass p-6 rounded-2xl border border-gray-700/50 shadow-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-indigo-600 transform origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></div>
+                    
+                    <h2 class="text-xl font-semibold mb-4 flex items-center text-white">
+                        <svg class="w-5 h-5 mr-2 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        Upload Regulation Text
+                    </h2>
+                    
+                    <label class="block mb-2 text-sm text-gray-400">Paste regulatory text directly below for analysis.</label>
+                    <textarea 
+                        id="inputText" 
+                        class="w-full h-64 bg-gray-900/50 border border-gray-700/50 rounded-xl p-4 text-sm text-gray-300 focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition-all resize-none placeholder-gray-600 font-mono leading-relaxed"
+                        placeholder="// Paste Article 3 or Section 508 text here..."
+                    ></textarea>
+                    
+                    <div class="mt-6 flex justify-end">
+                        <button 
+                            onclick="analyzeText()" 
+                            id="analyzeBtn"
+                            class="relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl group hover:bg-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/30 shadow-lg shadow-brand-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+                            <span class="relative flex items-center">
+                                <svg class="w-5 h-5 mr-2 animate-spin hidden" id="loadingSpinner" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                <span>Analyze Regulation</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats / Info -->
+                <div class="glass-card p-4 rounded-xl flex items-center space-x-4">
+                    <div class="p-2 bg-green-500/10 rounded-lg text-green-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-gray-200">Free-Tier Optimized</h4>
+                        <p class="text-xs text-gray-500">Auto-chunking enabled (1k tokens). Caching active.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Right) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Tab Switching Logic could be added, but stacking is fine for MVP dashboard -->
+                
+                <!-- Obligations Card -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="bg-gray-800/50 px-6 py-4 border-b border-gray-700/50 flex justify-between items-center">
+                        <h3 class="font-semibold text-brand-400 flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-brand-500 mr-2"></span>
+                            Core Obligations
+                        </h3>
+                        <span id="obligationCount" class="text-xs font-mono bg-gray-800 text-gray-400 px-2 py-1 rounded">0 items</span>
+                    </div>
+                    <div id="obligationsList" class="p-6 max-h-60 overflow-y-auto space-y-3">
+                        <p class="text-sm text-gray-500 italic text-center py-8">No analysis data yet. Submit text to begin.</p>
+                    </div>
+                </div>
+
+                <!-- Risks Card -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="bg-gray-800/50 px-6 py-4 border-b border-gray-700/50 flex justify-between items-center">
+                        <h3 class="font-semibold text-red-400 flex items-center">
+                            <span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span>
+                            Business Risks
+                        </h3>
+                        <span id="riskCount" class="text-xs font-mono bg-gray-800 text-gray-400 px-2 py-1 rounded">0 items</span>
+                    </div>
+                    <div id="risksList" class="p-6 max-h-60 overflow-y-auto space-y-3">
+                        <p class="text-sm text-gray-500 italic text-center py-8">No analysis data yet.</p>
+                    </div>
+                </div>
+
+                <!-- Reasoning Chain -->
+                <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-indigo-500">
+                    <div class="bg-gray-800/50 px-6 py-4 border-b border-gray-700/50">
+                        <h3 class="font-semibold text-indigo-400 flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                            Reasoning Chain
+                        </h3>
+                    </div>
+                    <div id="reasoningContent" class="p-6 text-sm text-gray-300 leading-relaxed max-h-64 overflow-y-auto font-light">
+                        <p class="text-gray-500 italic">Waiting for input...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-24 transition-transform duration-300 z-50">
+        <div class="bg-gray-800 border border-brand-500/30 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center shadow-brand-500/10">
+            <svg class="w-6 h-6 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div>
+                <h4 class="font-bold text-sm">Analysis Complete</h4>
+                <p class="text-xs text-gray-400">Reasoning successfully generated.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function analyzeText() {
+            const text = document.getElementById('inputText').value;
+            if (!text.trim()) {
+                alert("Please enter some text first.");
+                return;
+            }
+
+            const btn = document.getElementById('analyzeBtn');
+            const spinner = document.getElementById('loadingSpinner');
+            const btnText = btn.querySelector('span:last-child span');
+            
+            // Loading State
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            btnText.textContent = "Processing...";
+            
+            // Clear previous results visually slightly
+            document.getElementById('obligationsList').classList.add('opacity-50');
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                renderResults(data);
+                showToast();
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert("An error occurred while communicating with the server.");
+            } finally {
+                // Reset State
+                btn.disabled = false;
+                spinner.classList.add('hidden');
+                btnText.textContent = "Analyze Regulation";
+                document.getElementById('obligationsList').classList.remove('opacity-50');
+            }
+        }
+
+        function renderResults(data) {
+            // Render Obligations
+            const obList = document.getElementById('obligationsList');
+            const obCount = document.getElementById('obligationCount');
+            
+            if (data.obligations && data.obligations.length > 0) {
+                obList.innerHTML = data.obligations.map(item => `
+                    <div class="flex items-start p-3 rounded-lg bg-gray-800/40 hover:bg-gray-800/80 transition-colors border border-gray-700/30">
+                        <svg class="w-4 h-4 text-brand-500 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        <span class="text-sm text-gray-200">${item}</span>
+                    </div>
+                `).join('');
+                obCount.textContent = `${data.obligations.length} items`;
+            } else {
+                obList.innerHTML = '<p class="text-sm text-gray-500 italic">No specific obligations identified.</p>';
+                obCount.textContent = '0 items';
+            }
+
+            // Render Risks
+            const riskList = document.getElementById('risksList');
+            const riskCount = document.getElementById('riskCount');
+            
+            if (data.risks && data.risks.length > 0) {
+                riskList.innerHTML = data.risks.map(item => `
+                    <div class="flex items-start p-3 rounded-lg bg-red-900/10 hover:bg-red-900/20 transition-colors border border-red-500/10">
+                        <svg class="w-4 h-4 text-red-500 mt-0.5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <span class="text-sm text-gray-200">${item}</span>
+                    </div>
+                `).join('');
+                riskCount.textContent = `${data.risks.length} items`;
+            } else {
+                riskList.innerHTML = '<p class="text-sm text-gray-500 italic">No specific risks identified.</p>';
+                riskCount.textContent = '0 items';
+            }
+
+            // Render Reasoning
+            const reasoningDiv = document.getElementById('reasoningContent');
+            if (data.reasoning && data.reasoning.length > 0) {
+                // If reasoning is a list (from chunks), join them
+                const text = Array.isArray(data.reasoning) ? data.reasoning.join('<br><br>') : data.reasoning;
+                reasoningDiv.innerHTML = text;
+            } else {
+                reasoningDiv.innerHTML = '<p class="text-sm text-gray-500 italic">No reasoning chain available.</p>';
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-24');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

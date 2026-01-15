@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[70vh] text-center space-y-8">
+
+    <div class="relative">
+        <div
+            class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-indigo-600 rounded-lg blur opacity-30 animate-pulse">
+        </div>
+        <div class="relative px-4 py-1 bg-gray-900 ring-1 ring-gray-800 rounded-full">
+            <span class="text-xs text-brand-400 font-medium tracking-wider uppercase">AI-Powered Compliance</span>
+        </div>
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white max-w-4xl">
+        Master Regulatory <br />
+        <span class="gradient-text">Complexity Instantly</span>
+    </h1>
+
+    <p class="text-lg text-gray-400 max-w-2xl leading-relaxed">
+        Transform dense legal texts into actionable intelligence.
+        Extract obligations, identify risks, and gain strategic reasoning
+        in seconds with our precision-engineered AI engine.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 mt-4">
+        <a href="/tool"
+            class="px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-all shadow-lg shadow-brand-500/25 flex items-center justify-center group">
+            Start Analysis
+            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6">
+                </path>
+            </svg>
+        </a>
+        <a href="/history"
+            class="px-8 py-4 rounded-xl glass hover:bg-gray-800 text-gray-300 font-medium transition-colors flex items-center justify-center">
+            View History
+        </a>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 w-full text-left">
+        <div class="glass-card p-6 rounded-2xl">
+            <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center mb-4 text-brand-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Precision Extraction</h3>
+            <p class="text-sm text-gray-500">Automatically identifies and catalogs core obligations from unstructured
+                text.</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+            <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center mb-4 text-orange-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Risk Assessment</h3>
+            <p class="text-sm text-gray-500">Maps regulatory clauses to potential business risks with severity grading.
+            </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center mb-4 text-purple-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                    </path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Strategic Reasoning</h3>
+            <p class="text-sm text-gray-500">Provides context-aware logical bridges between laws and compliance actions.
+            </p>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

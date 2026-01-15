@@ -1,0 +1,325 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="space-y-8">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-bold text-white">Regulatory Analysis Tool</h2>
+            <p class="text-gray-400 mt-1">Paste your regulation text below to extract intelligence.</p>
+        </div>
+        <div class="glass px-4 py-2 rounded-lg text-xs font-mono text-brand-400 border border-brand-500/20">
+            System Status: READY
+        </div>
+    </div>
+
+    <!-- Main Tool Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Input Section -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="glass p-1 rounded-2xl border border-gray-700/50 shadow-2xl">
+                <div class="bg-gray-900/80 rounded-xl p-5">
+
+                    <!-- File Drag & Drop Zone -->
+                    <div id="dropZone"
+                        class="border-2 border-dashed border-gray-700 hover:border-brand-500/50 rounded-lg p-6 mb-4 text-center cursor-pointer transition-all bg-gray-950/50 group">
+                        <input type="file" id="fileInput" class="hidden" accept=".txt,.pdf">
+                        <svg class="w-8 h-8 mx-auto text-gray-500 group-hover:text-brand-400 mb-2 transition-colors"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                            </path>
+                        </svg>
+                        <p class="text-xs text-gray-400 group-hover:text-gray-300">Drag & drop legal DOC or PDF</p>
+                    </div>
+
+                    <label class="block mb-2 text-sm font-medium text-gray-300">Regulation Text Source</label>
+                    <textarea id="inputText"
+                        class="w-full h-64 bg-gray-950 border border-gray-800 rounded-lg p-4 text-sm text-gray-300 focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 outline-none transition-all resize-none placeholder-gray-600 font-mono leading-relaxed custom-scrollbar"
+                        placeholder="// Paste text or upload document..."></textarea>
+
+                    <!-- Progress Bar -->
+                    <div id="progressContainer" class="hidden mt-4">
+                        <div class="flex justify-between text-xs text-gray-400 mb-1">
+                            <span id="progressMessage">Initializing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2">
+                            <div id="progressBar" class="bg-brand-500 h-2 rounded-full transition-all duration-300"
+                                style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-xs text-gray-500">Auto-chunking enabled (2s delay/chunk)</span>
+                        <button onclick="analyzeText()" id="analyzeBtn"
+                            class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold rounded-lg transition-all shadow-lg shadow-brand-500/20 flex items-center disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4 mr-2 animate-spin hidden" id="loadingSpinner" fill="none"
+                                viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                    stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                </path>
+                            </svg>
+                            <span id="btnText">Analyze Text</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div class="lg:col-span-7 space-y-6">
+
+            <!-- Summary Card -->
+            <div class="glass-card rounded-xl overflow-hidden">
+                <div class="bg-indigo-900/20 px-6 py-3 border-b border-indigo-500/20 flex items-center">
+                    <svg class="w-4 h-4 text-indigo-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <h3 class="text-sm font-semibold text-indigo-300 uppercase tracking-wide">Executive Summary</h3>
+                </div>
+                <div id="summaryContent" class="p-6 text-sm text-gray-300 leading-relaxed font-light">
+                    <p class="text-gray-500 italic">Analysis pending...</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Obligations -->
+                <div class="glass-card rounded-xl overflow-hidden flex flex-col h-full">
+                    <div class="bg-gray-800/40 px-5 py-3 border-b border-gray-700/50 flex justify-between items-center">
+                        <h3 class="font-semibold text-brand-400 text-sm">Key Obligations</h3>
+                        <span id="obligationCount"
+                            class="text-[10px] bg-gray-800 text-gray-400 px-2 py-0.5 rounded-full border border-gray-700">0</span>
+                    </div>
+                    <div id="obligationsList" class="p-4 space-y-3 max-h-80 overflow-y-auto custom-scrollbar">
+                        <p class="text-sm text-gray-500 italic text-center py-4">No data.</p>
+                    </div>
+                </div>
+
+                <!-- Risks -->
+                <div class="glass-card rounded-xl overflow-hidden flex flex-col h-full">
+                    <div class="bg-red-900/10 px-5 py-3 border-b border-red-500/10 flex justify-between items-center">
+                        <h3 class="font-semibold text-red-400 text-sm">Identified Risks</h3>
+                        <span id="riskCount"
+                            class="text-[10px] bg-gray-800 text-gray-400 px-2 py-0.5 rounded-full border border-gray-700">0</span>
+                    </div>
+                    <div id="risksList" class="p-4 space-y-3 max-h-80 overflow-y-auto custom-scrollbar">
+                        <p class="text-sm text-gray-500 italic text-center py-4">No data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reasoning -->
+            <div class="glass-card rounded-xl overflow-hidden">
+                <div class="bg-gray-800/40 px-6 py-3 border-b border-gray-700/50">
+                    <h3 class="font-semibold text-gray-300 text-sm">Strategic Reasoning Chain</h3>
+                </div>
+                <div id="reasoningContent"
+                    class="p-6 text-sm text-gray-400 leading-relaxed max-h-60 overflow-y-auto font-mono text-xs">
+                    <p class="text-gray-600 italic">Waiting for input...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 right-6 transform translate-y-24 transition-transform duration-300 z-50">
+    <div
+        class="glass bg-gray-900 border-l-4 border-brand-500 text-white px-6 py-4 rounded shadow-2xl flex items-center">
+        <div class="mr-4">
+            <h4 class="font-bold text-sm">Analysis Ready</h4>
+            <p class="text-xs text-gray-400">Intelligence extracted successfully.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // File Upload Logic
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const inputText = document.getElementById('inputText');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-brand-500');
+    });
+
+    dropZone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-brand-500');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-brand-500');
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        if (fileInput.files.length) handleFiles(fileInput.files[0]);
+    });
+
+    async function handleFiles(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        inputText.value = "Extracting text from document...";
+        inputText.disabled = true;
+
+        try {
+            const res = await fetch('/upload', { method: 'POST', body: formData });
+            const data = await res.json();
+
+            if (data.error) throw new Error(data.error);
+            inputText.value = data.text;
+        } catch (e) {
+            alert("Upload failed: " + e.message);
+            inputText.value = "";
+        } finally {
+            inputText.disabled = false;
+        }
+    }
+
+    // Analysis Logic with Streaming
+    async function analyzeText() {
+        const text = document.getElementById('inputText').value;
+        if (!text.trim()) { alert("Please enter text."); return; }
+
+        const btn = document.getElementById('analyzeBtn');
+        const spinner = document.getElementById('loadingSpinner');
+        const btnText = document.getElementById('btnText');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressMessage = document.getElementById('progressMessage');
+        const progressPercent = document.getElementById('progressPercent');
+
+        // Reset UI
+        btn.disabled = true;
+        spinner.classList.remove('hidden');
+        btnText.textContent = "Processing...";
+        progressContainer.classList.remove('hidden');
+        progressBar.style.width = '0%';
+        progressPercent.textContent = '0%';
+
+        ['summaryContent', 'obligationsList', 'risksList', 'reasoningContent'].forEach(id => {
+            document.getElementById(id).classList.add('opacity-50');
+        });
+
+        try {
+            const response = await fetch('/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: text, stream: true })
+            });
+
+            // Handle NDJSON Stream
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop(); // Keep incomplete line in buffer
+
+                for (const line of lines) {
+                    if (!line.trim()) continue;
+                    try {
+                        const msg = JSON.parse(line);
+
+                        if (msg.type === 'progress') {
+                            const pct = Math.round((msg.current / msg.total) * 100) + '%';
+                            progressBar.style.width = pct;
+                            progressPercent.textContent = pct;
+                            progressMessage.textContent = msg.message;
+                        } else if (msg.type === 'result') {
+                            renderResults(msg.data);
+                            showToast();
+                        }
+                    } catch (e) {
+                        console.error("Stream parse error", e);
+                    }
+                }
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Analysis failed. See console.");
+        } finally {
+            btn.disabled = false;
+            spinner.classList.add('hidden');
+            btnText.textContent = "Analyze Text";
+            progressContainer.classList.add('hidden');
+            ['summaryContent', 'obligationsList', 'risksList', 'reasoningContent'].forEach(id => {
+                document.getElementById(id).classList.remove('opacity-50');
+            });
+        }
+    }
+
+    function renderResults(data) {
+        // Summary
+        document.getElementById('summaryContent').innerHTML = data.executive_summary || '<p class="text-gray-500">No summary generated.</p>';
+
+        // Obligations
+        const obList = document.getElementById('obligationsList');
+        document.getElementById('obligationCount').textContent = (data.obligations || []).length;
+        if (data.obligations?.length) {
+            obList.innerHTML = data.obligations.map(ob => `
+                <div class="bg-gray-900/50 p-3 rounded border border-gray-800 hover:border-brand-500/30 transition-colors">
+                    <div class="flex justify-between items-start mb-1">
+                        <span class="text-brand-300 font-medium text-xs">${ob.title}</span>
+                        <span class="text-[10px] uppercase text-gray-500 border border-gray-700 px-1 rounded">${ob.priority || 'N/A'}</span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed">${ob.description}</p>
+                </div>
+            `).join('');
+        } else {
+            obList.innerHTML = '<p class="text-gray-500 italic text-sm">None found.</p>';
+        }
+
+        // Risks
+        const riskList = document.getElementById('risksList');
+        document.getElementById('riskCount').textContent = (data.risks || []).length;
+        if (data.risks?.length) {
+            riskList.innerHTML = data.risks.map(r => `
+                <div class="bg-gray-900/50 p-3 rounded border border-gray-800 hover:border-red-500/30 transition-colors">
+                    <div class="flex justify-between items-start mb-1">
+                        <span class="text-red-300 font-medium text-xs">${r.title}</span>
+                        <span class="text-[10px] uppercase text-red-900 bg-red-500/20 px-1 rounded">${r.severity || 'N/A'}</span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed">${r.impact || ''}</p>
+                </div>
+            `).join('');
+        } else {
+            riskList.innerHTML = '<p class="text-gray-500 italic text-sm">None found.</p>';
+        }
+
+        // Reasoning
+        const reasonDiv = document.getElementById('reasoningContent');
+        reasonDiv.innerHTML = data.strategic_reasoning
+            ? data.strategic_reasoning.replace(/\n/g, '<br>')
+            : '<p class="text-gray-500 italic">No reasoning provided.</p>';
+    }
+
+    function showToast() {
+        const t = document.getElementById('toast');
+        t.classList.remove('translate-y-24');
+        setTimeout(() => t.classList.add('translate-y-24'), 3000);
+    }
+</script>
+{% endblock %}

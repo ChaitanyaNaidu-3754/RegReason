@@ -1,0 +1,8 @@
+Flask
+openai
+python-dotenv
+tiktoken
+flask-sqlalchemy
+flask-login
+pdfplumber
+gunicorn
